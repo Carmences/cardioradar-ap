@@ -1,0 +1,4 @@
+# Installs the cardioradar package (engine: Python standard library only)
+# plus the Streamlit app and the test suite.
+# Usage: python -m pip install -r requirements.txt
+-e .[dev]

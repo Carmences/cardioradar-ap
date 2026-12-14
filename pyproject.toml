@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cardioradar"
+version = "0.3.0"
+description = "Motor nocturno de priorización cardio-renal-metabólica para Atención Primaria (prototipo de hackathon)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []            # el motor solo usa la biblioteca estándar
+
+[project.optional-dependencies]
+app = ["streamlit>=1.37"]
+dev = ["pytest>=8", "streamlit>=1.37"]
+
+[project.scripts]
+cardioradar = "cardioradar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cardioradar = ["config/*.json", "config/mapeos/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]

@@ -1,0 +1,503 @@
+{
+ "version": "0.3",
+ "regla_de_oro": {
+  "nucleo": "Marcadores 1-12. Si falta uno exigible para el perfil del paciente, el motor lo trata como brecha: propone obtenerlo y, si es entrada del grado, baja la confianza. Nunca se asume normal.",
+  "complementario": "Marcadores 13-23. Si están disponibles, afinan la valoración. Su ausencia no genera actuaciones, penalizaciones ni avisos."
+ },
+ "marcadores": [
+  {
+   "n": 1,
+   "id": "edad",
+   "nombre": "Edad",
+   "nivel": "nucleo",
+   "papel": "ENT",
+   "obtencion": "historia",
+   "unidad": null,
+   "loinc": null,
+   "plausible": null,
+   "perfil_peticion": null,
+   "uso": "Elige el modelo (SCORE2 40-69, SCORE2-OP >=70, SCORE2-Diabetes) y la banda de umbrales.",
+   "si_falta": "Sin edad no se evalúa al paciente (error de datos).",
+   "fuente": "[MODELO] SCORE2"
+  },
+  {
+   "n": 2,
+   "id": "sexo",
+   "nombre": "Sexo",
+   "nivel": "nucleo",
+   "papel": "ENT",
+   "obtencion": "historia",
+   "unidad": null,
+   "loinc": null,
+   "plausible": null,
+   "perfil_peticion": null,
+   "uso": "Coeficientes del modelo y ecuación de FGe.",
+   "si_falta": "Sin sexo no se evalúa al paciente (error de datos).",
+   "fuente": "[MODELO] SCORE2"
+  },
+  {
+   "n": 3,
+   "id": "tabaquismo",
+   "nombre": "Tabaquismo",
+   "nivel": "nucleo",
+   "papel": "ENT · estilo de vida",
+   "obtencion": "entrevista",
+   "unidad": null,
+   "loinc": "72166-2",
+   "plausible": null,
+   "perfil_peticion": null,
+   "uso": "Fumador actual sí/no en el modelo; puntuación LE8 en la entrevista.",
+   "si_falta": "Grado no clasificable; se propone registrar el dato en consulta de enfermería.",
+   "fuente": "[MODELO] SCORE2 · LE8"
+  },
+  {
+   "n": 4,
+   "id": "pas",
+   "nombre": "Presión arterial (PAS + PAD)",
+   "nivel": "nucleo",
+   "papel": "ENT · control · seguridad",
+   "obtencion": "consulta",
+   "unidad": "mmHg",
+   "loinc": "8480-6 / 8462-4",
+   "plausible": {
+    "pas": [
+     60,
+     300
+    ],
+    "pad": [
+     30,
+     200
+    ]
+   },
+   "perfil_peticion": "toma_pa",
+   "uso": "Entrada del modelo; objetivo en tratados; >=140/90 sin diagnóstico se confirma fuera de consulta; >=180/110 es seguridad.",
+   "si_falta": "Grado no clasificable; se propone toma de PA en consulta de enfermería.",
+   "fuente": "[GUÍA] ESC 2024 HTA"
+  },
+  {
+   "n": 5,
+   "id": "imc",
+   "nombre": "IMC",
+   "nivel": "nucleo",
+   "papel": "control · estilo de vida",
+   "obtencion": "consulta",
+   "unidad": "kg/m2",
+   "loinc": "39156-5",
+   "plausible": [
+    10,
+    80
+   ],
+   "perfil_peticion": "peso_talla",
+   "uso": "Puntuación LE8 y contexto metabólico. No entra en el modelo de riesgo.",
+   "si_falta": "Se propone peso y talla en la próxima visita (no genera cita propia).",
+   "fuente": "[MODELO] LE8"
+  },
+  {
+   "n": 6,
+   "id": "ldl",
+   "nombre": "LDL-C",
+   "nivel": "nucleo",
+   "papel": "control",
+   "obtencion": "analitica",
+   "unidad": "mg/dL",
+   "loinc": "13457-7",
+   "plausible": [
+    10,
+    600
+   ],
+   "perfil_peticion": "perfil_lipidico",
+   "uso": "Objetivo según grado: G1 <116, G2 <100, G3 <70, G4 <55 mg/dL.",
+   "si_falta": "Se añade el perfil lipídico a la petición.",
+   "fuente": "[GUÍA] ESC/EAS 2019"
+  },
+  {
+   "n": 7,
+   "id": "hdl",
+   "nombre": "HDL-C",
+   "nivel": "nucleo",
+   "papel": "ENT",
+   "obtencion": "analitica",
+   "unidad": "mg/dL",
+   "loinc": "2085-9",
+   "plausible": [
+    5,
+    200
+   ],
+   "perfil_peticion": "perfil_lipidico",
+   "uso": "Entrada del modelo y cálculo de no-HDL.",
+   "si_falta": "Grado no clasificable; perfil lipídico a la petición.",
+   "fuente": "[MODELO] SCORE2"
+  },
+  {
+   "n": 8,
+   "id": "hba1c",
+   "nombre": "HbA1c",
+   "nivel": "nucleo",
+   "papel": "ENT · control · diagnóstico",
+   "obtencion": "analitica",
+   "unidad": "%",
+   "loinc": "4548-4",
+   "plausible": [
+    3,
+    20
+   ],
+   "perfil_peticion": "hba1c",
+   "uso": "Sin diabetes: 5,7-6,4 prediabetes, >=6,5 confirmar. Con diabetes: entrada de SCORE2-Diabetes y control (<7,0 % por defecto).",
+   "si_falta": "Con diabetes: grado provisional y petición. Sin diabetes: petición si no hay cribado en 3 años.",
+   "fuente": "[GUÍA] ADA Standards"
+  },
+  {
+   "n": 9,
+   "id": "fge",
+   "nombre": "Creatinina / FGe",
+   "nivel": "nucleo",
+   "papel": "ENT · clasifica · seguridad",
+   "obtencion": "analitica",
+   "unidad": "ml/min/1,73 m2",
+   "loinc": "62238-1 (FGe) · 2160-0 (creatinina)",
+   "plausible": {
+    "fge": [
+     2,
+     200
+    ],
+    "creatinina": [
+     0.2,
+     20
+    ]
+   },
+   "perfil_peticion": "funcion_renal",
+   "uso": "Categoría G1-G5, suelo de riesgo, entrada de SCORE2-Diabetes, cambio >20 % y pendiente anual.",
+   "si_falta": "Exigible en diabetes, HTA o ERC: grado provisional y petición.",
+   "fuente": "[GUÍA] KDIGO 2024"
+  },
+  {
+   "n": 10,
+   "id": "uacr",
+   "nombre": "Cociente albúmina/creatinina (UACR)",
+   "nivel": "nucleo",
+   "papel": "clasifica",
+   "obtencion": "analitica",
+   "unidad": "mg/g",
+   "loinc": "9318-7",
+   "plausible": [
+    0,
+    10000
+   ],
+   "perfil_peticion": "uacr",
+   "uso": "Categoría A1-A3, suelo de riesgo y duplicación.",
+   "si_falta": "Exigible en diabetes, HTA o ERC: grado provisional y petición.",
+   "fuente": "[GUÍA] KDIGO 2024"
+  },
+  {
+   "n": 11,
+   "id": "ct",
+   "nombre": "Colesterol total",
+   "nivel": "nucleo",
+   "papel": "ENT",
+   "obtencion": "analitica",
+   "unidad": "mg/dL",
+   "loinc": "2093-3",
+   "plausible": [
+    50,
+    700
+   ],
+   "perfil_peticion": "perfil_lipidico",
+   "uso": "Entrada del modelo; >310 mg/dL es suelo G3.",
+   "si_falta": "Grado no clasificable; perfil lipídico a la petición.",
+   "fuente": "[MODELO] SCORE2 · [GUÍA] ESC 2021"
+  },
+  {
+   "n": 12,
+   "id": "tg",
+   "nombre": "Triglicéridos",
+   "nivel": "nucleo",
+   "papel": "control",
+   "obtencion": "analitica",
+   "unidad": "mg/dL",
+   "loinc": "2571-8",
+   "plausible": [
+    10,
+    5000
+   ],
+   "perfil_peticion": "perfil_lipidico",
+   "uso": "Si >200 mg/dL el control lipídico usa ApoB o no-HDL en lugar de LDL.",
+   "si_falta": "Se añade el perfil lipídico a la petición.",
+   "fuente": "[GUÍA] ESC/EAS 2019"
+  },
+  {
+   "n": 13,
+   "id": "no_hdl",
+   "nombre": "Colesterol no-HDL",
+   "nivel": "complementario",
+   "papel": "control",
+   "obtencion": "calculado",
+   "unidad": "mg/dL",
+   "loinc": "43396-1",
+   "plausible": [
+    10,
+    700
+   ],
+   "perfil_peticion": null,
+   "uso": "Se calcula (CT - HDL). Objetivo G2 <130, G3 <100, G4 <85 mg/dL cuando TG >200.",
+   "si_falta": "Sin efecto: no genera actuaciones ni reduce la confianza.",
+   "fuente": "[GUÍA] ESC/EAS 2019"
+  },
+  {
+   "n": 14,
+   "id": "apob",
+   "nombre": "ApoB",
+   "nivel": "complementario",
+   "papel": "control",
+   "obtencion": "analitica",
+   "unidad": "mg/dL",
+   "loinc": "1884-6",
+   "plausible": [
+    10,
+    400
+   ],
+   "perfil_peticion": "apob",
+   "uso": "Si existe y TG >200 o hay diabetes, sustituye al LDL como indicador: G2 <100, G3 <80, G4 <65 mg/dL.",
+   "si_falta": "Sin efecto: no genera actuaciones ni reduce la confianza. Solo se sugiere (opcional) si TG >200 y ya hay una petición.",
+   "fuente": "[GUÍA] ESC/EAS 2019"
+  },
+  {
+   "n": 15,
+   "id": "lpa",
+   "nombre": "Lp(a)",
+   "nivel": "complementario",
+   "papel": "modificador · suelo",
+   "obtencion": "analitica",
+   "unidad": "mg/dL o nmol/L",
+   "loinc": "10835-7 (masa)",
+   "plausible": [
+    0,
+    1000
+   ],
+   "perfil_peticion": "lpa",
+   "uso": ">=50 mg/dL (125 nmol/L) se muestra como modificador; >=180 mg/dL (430 nmol/L) es suelo G3. No se convierten unidades.",
+   "si_falta": "Sin efecto: no genera actuaciones ni reduce la confianza. Solo se sugiere (opcional, una vez en la vida) si ya hay una petición.",
+   "fuente": "[GUÍA] EAS 2022"
+  },
+  {
+   "n": 16,
+   "id": "glucosa",
+   "nombre": "Glucosa en ayunas",
+   "nivel": "complementario",
+   "papel": "diagnóstico",
+   "obtencion": "analitica",
+   "unidad": "mg/dL",
+   "loinc": null,
+   "plausible": [
+    20,
+    1000
+   ],
+   "perfil_peticion": "glucosa",
+   "uso": "Solo se usa si falta HbA1c: 100-125 o >=126 mg/dL llevan a pedir HbA1c.",
+   "si_falta": "Sin efecto: no genera actuaciones ni reduce la confianza.",
+   "fuente": "[GUÍA] ADA Standards"
+  },
+  {
+   "n": 17,
+   "id": "pcr_us",
+   "nombre": "PCR ultrasensible",
+   "nivel": "complementario",
+   "papel": "modificador",
+   "obtencion": "analitica",
+   "unidad": "mg/L",
+   "loinc": null,
+   "plausible": [
+    0,
+    500
+   ],
+   "perfil_peticion": null,
+   "uso": "Se muestra; sin regla automática.",
+   "si_falta": "Sin efecto: no genera actuaciones ni reduce la confianza.",
+   "fuente": "[DISEÑO]"
+  },
+  {
+   "n": 18,
+   "id": "perimetro",
+   "nombre": "Perímetro abdominal",
+   "nivel": "complementario",
+   "papel": "modificador",
+   "obtencion": "consulta",
+   "unidad": "cm",
+   "loinc": null,
+   "plausible": [
+    40,
+    250
+   ],
+   "perfil_peticion": null,
+   "uso": "Se muestra junto al IMC; sin regla propia.",
+   "si_falta": "Sin efecto: no genera actuaciones ni reduce la confianza.",
+   "fuente": "[DISEÑO]"
+  },
+  {
+   "n": 19,
+   "id": "ntprobnp",
+   "nombre": "NT-proBNP",
+   "nivel": "complementario",
+   "papel": "seguridad",
+   "obtencion": "analitica",
+   "unidad": "pg/mL",
+   "loinc": null,
+   "plausible": [
+    0,
+    70000
+   ],
+   "perfil_peticion": null,
+   "uso": "Si existe y es >=125 pg/mL, propone a medicina valorar insuficiencia cardiaca.",
+   "si_falta": "Sin efecto: no genera actuaciones ni reduce la confianza. Nunca se pide para completar el panel.",
+   "fuente": "[GUÍA] ESC IC 2021"
+  },
+  {
+   "n": 20,
+   "id": "ecg",
+   "nombre": "ECG",
+   "nivel": "complementario",
+   "papel": "seguimiento",
+   "obtencion": "consulta",
+   "unidad": null,
+   "loinc": null,
+   "plausible": null,
+   "perfil_peticion": null,
+   "uso": "En HTA debe constar al menos uno; si no consta se propone en la próxima visita de enfermería.",
+   "si_falta": "Solo en HTA: acción P1 oportunista.",
+   "fuente": "[GUÍA] ESC 2024 HTA"
+  },
+  {
+   "n": 21,
+   "id": "troponina",
+   "nombre": "Troponina ultrasensible",
+   "nivel": "complementario",
+   "papel": "seguridad",
+   "obtencion": "analitica",
+   "unidad": "ng/L",
+   "loinc": null,
+   "plausible": [
+    0,
+    100000
+   ],
+   "perfil_peticion": null,
+   "uso": "Fuera del circuito preventivo: solo se muestra.",
+   "si_falta": "Sin efecto: no genera actuaciones ni reduce la confianza.",
+   "fuente": "[DISEÑO]"
+  },
+  {
+   "n": 22,
+   "id": "fge_cr_cis",
+   "nombre": "Cistatina C (FGe creatinina-cistatina)",
+   "nivel": "complementario",
+   "papel": "clasifica",
+   "obtencion": "analitica",
+   "unidad": "ml/min/1,73 m2",
+   "loinc": null,
+   "plausible": [
+    2,
+    200
+   ],
+   "perfil_peticion": "cistatina",
+   "uso": "Si existe, sustituye al FGe por creatinina.",
+   "si_falta": "Sin efecto: no genera actuaciones ni reduce la confianza. Solo se sugiere (opcional) con FGe 45-59 sin albuminuria.",
+   "fuente": "[GUÍA] KDIGO 2012-2024"
+  },
+  {
+   "n": 23,
+   "id": "gdf15",
+   "nombre": "GDF-15",
+   "nivel": "complementario",
+   "papel": "exploratorio",
+   "obtencion": "analitica",
+   "unidad": "pg/mL",
+   "loinc": null,
+   "plausible": [
+    0,
+    100000
+   ],
+   "perfil_peticion": null,
+   "uso": "Solo se muestra.",
+   "si_falta": "Sin efecto: no genera actuaciones ni reduce la confianza.",
+   "fuente": "[DISEÑO]"
+  }
+ ],
+ "auxiliares": [
+  {
+   "id": "k",
+   "nombre": "Potasio",
+   "unidad": "mmol/L",
+   "loinc": "2823-3",
+   "plausible": [
+    1.5,
+    9
+   ],
+   "perfil_peticion": "potasio",
+   "nota": "Auxiliar de seguridad farmacológica; no es uno de los 23 marcadores de riesgo."
+  }
+ ],
+ "perfiles_peticion": {
+  "perfil_lipidico": {
+   "texto": "Perfil lipídico (colesterol total, HDL, LDL, triglicéridos)",
+   "tipo": "analitica"
+  },
+  "hba1c": {
+   "texto": "HbA1c",
+   "tipo": "analitica"
+  },
+  "funcion_renal": {
+   "texto": "Creatinina sérica con FGe (CKD-EPI)",
+   "tipo": "analitica"
+  },
+  "uacr": {
+   "texto": "Cociente albúmina/creatinina en orina (muestra aislada, primera de la mañana)",
+   "tipo": "analitica"
+  },
+  "potasio": {
+   "texto": "Potasio sérico",
+   "tipo": "analitica"
+  },
+  "glucosa": {
+   "texto": "Glucosa en ayunas",
+   "tipo": "analitica"
+  },
+  "lpa": {
+   "texto": "Lp(a) (una determinación en la vida)",
+   "tipo": "analitica"
+  },
+  "apob": {
+   "texto": "ApoB",
+   "tipo": "analitica"
+  },
+  "cistatina": {
+   "texto": "Cistatina C con FGe creatinina-cistatina",
+   "tipo": "analitica"
+  },
+  "toma_pa": {
+   "texto": "Toma de PA protocolizada (3 lecturas, media de las 2 últimas)",
+   "tipo": "consulta"
+  },
+  "peso_talla": {
+   "texto": "Peso y talla (IMC)",
+   "tipo": "consulta"
+  },
+  "tabaquismo": {
+   "texto": "Registrar consumo de tabaco",
+   "tipo": "consulta"
+  },
+  "ampa": {
+   "texto": "AMPA 7 días (2 tomas mañana y noche; se descarta el primer día)",
+   "tipo": "consulta"
+  },
+  "ecg": {
+   "texto": "ECG de 12 derivaciones",
+   "tipo": "consulta"
+  },
+  "entrevista": {
+   "texto": "Entrevista de hábitos de 5 minutos (actividad, tabaco, sueño, dieta MEDAS-14, síntomas, adherencia)",
+   "tipo": "consulta"
+  },
+  "cita_enfermeria": {
+   "texto": "Consulta de enfermería ya citada",
+   "tipo": "estado"
+  }
+ }
+}

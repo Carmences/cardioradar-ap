@@ -1,0 +1,386 @@
+{
+ "_nota": "Alias de columnas admitidos. Si vuestro CSV usa otro nombre, añadidlo aquí: no hay que tocar código. Las cabeceras se comparan sin mayúsculas, acentos ni espacios.",
+ "id": [
+  "patient_id",
+  "id_paciente",
+  "paciente_id",
+  "id",
+  "nhc",
+  "cip"
+ ],
+ "campos": {
+  "edad": [
+   "edad",
+   "age"
+  ],
+  "sexo": [
+   "sexo",
+   "sex",
+   "genero",
+   "gender"
+  ],
+  "dm2": [
+   "diabetes",
+   "dm2",
+   "dm",
+   "diabetes_status",
+   "dx_dm"
+  ],
+  "hta": [
+   "hipertension",
+   "hta",
+   "hypertension",
+   "dx_hta"
+  ],
+  "erc_dx": [
+   "erc",
+   "erc_dx",
+   "enfermedad_renal_cronica",
+   "ckd",
+   "dx_erc"
+  ],
+  "ecva": [
+   "ecv",
+   "ecva",
+   "enfermedad_cardiovascular",
+   "cardiovascular_history",
+   "dx_ecv"
+  ],
+  "tabaquismo": [
+   "tabaquismo",
+   "tabaco",
+   "fumador",
+   "smoking_status"
+  ],
+  "edad_dx_dm": [
+   "edad_dx_dm",
+   "edad_diagnostico_dm"
+  ],
+  "microangiopatia_territorios": [
+   "microangiopatia_territorios"
+  ],
+  "lpa_unidad": [
+   "lpa_unidad"
+  ],
+  "hba1c_objetivo": [
+   "hba1c_objetivo"
+  ],
+  "fecha_ecg": [
+   "fecha_ecg"
+  ],
+  "peticiones_abiertas": [
+   "peticiones_abiertas"
+  ],
+  "en_cola_desde": [
+   "en_cola_desde"
+  ]
+ },
+ "marcadores": {
+  "pas": [
+   "pas",
+   "tas",
+   "systolic_bp",
+   "pa_sistolica"
+  ],
+  "pad": [
+   "pad",
+   "tad",
+   "diastolic_bp",
+   "pa_diastolica"
+  ],
+  "imc": [
+   "imc",
+   "bmi"
+  ],
+  "ct": [
+   "ct",
+   "colesterol_total",
+   "colesterol",
+   "total_cholesterol"
+  ],
+  "hdl": [
+   "hdl",
+   "hdl_c",
+   "c_hdl"
+  ],
+  "ldl": [
+   "ldl",
+   "ldl_c",
+   "c_ldl"
+  ],
+  "tg": [
+   "tg",
+   "trigliceridos",
+   "triglycerides"
+  ],
+  "hba1c": [
+   "hba1c",
+   "hemoglobina_glicada"
+  ],
+  "fge": [
+   "egfr",
+   "fge",
+   "fg",
+   "filtrado_glomerular"
+  ],
+  "creatinina": [
+   "creatinina",
+   "creatinine"
+  ],
+  "uacr": [
+   "uacr",
+   "cac",
+   "cociente_albumina_creatinina",
+   "albumina_creatinina",
+   "acr"
+  ],
+  "k": [
+   "potasio",
+   "k"
+  ],
+  "apob": [
+   "apob",
+   "apo_b"
+  ],
+  "lpa": [
+   "lpa",
+   "lp_a",
+   "lipoproteina_a"
+  ],
+  "glucosa": [
+   "glucosa",
+   "glucemia",
+   "glucosa_ayunas"
+  ],
+  "pcr_us": [
+   "pcr_us",
+   "pcr",
+   "hs_crp"
+  ],
+  "perimetro": [
+   "perimetro",
+   "perimetro_cintura",
+   "perimetro_abdominal"
+  ],
+  "ntprobnp": [
+   "ntprobnp",
+   "nt_probnp"
+  ],
+  "troponina": [
+   "troponina",
+   "troponina_us"
+  ],
+  "fge_cr_cis": [
+   "egfr_cr_cis",
+   "fge_cr_cis",
+   "fge_cistatina"
+  ],
+  "gdf15": [
+   "gdf15",
+   "gdf_15"
+  ]
+ },
+ "fechas": {
+  "pa": [
+   "fecha_ultima_pa",
+   "fecha_pa"
+  ],
+  "analitica": [
+   "fecha_ultima_analitica",
+   "fecha_analitica"
+  ],
+  "visita": [
+   "fecha_ultima_visita",
+   "fecha_visita",
+   "ultima_visita"
+  ]
+ },
+ "tipo_fecha": {
+  "pas": "pa",
+  "pad": "pa",
+  "imc": "visita",
+  "perimetro": "visita"
+ },
+ "entrevista": {
+  "fecha": [
+   "fecha_entrevista"
+  ],
+  "actividad_min_semana": [
+   "actividad_min_semana"
+  ],
+  "sueno_horas": [
+   "sueno_horas"
+  ],
+  "medas14": [
+   "medas14",
+   "medas"
+  ],
+  "anios_sin_fumar": [
+   "anios_sin_fumar"
+  ],
+  "convive_fumador": [
+   "convive_fumador"
+  ],
+  "vapeo": [
+   "vapeo"
+  ],
+  "hipoglucemias": [
+   "hipoglucemias"
+  ],
+  "no_adherente": [
+   "morisky_no_adherente",
+   "no_adherente"
+  ]
+ },
+ "sintomas": {
+  "dolor_toracico": [
+   "sintoma_dolor_toracico"
+  ],
+  "disnea": [
+   "sintoma_disnea"
+  ],
+  "sincope": [
+   "sintoma_sincope"
+  ],
+  "palpitaciones": [
+   "sintoma_palpitaciones"
+  ],
+  "edemas": [
+   "sintoma_edemas"
+  ]
+ },
+ "medicacion": {
+  "srra": {
+   "activo": [
+    "ieca_ara2",
+    "srra"
+   ],
+   "inicio": [
+    "fecha_inicio_ieca_ara2"
+   ]
+  },
+  "isglt2": {
+   "activo": [
+    "isglt2"
+   ],
+   "inicio": [
+    "fecha_inicio_isglt2"
+   ]
+  },
+  "estatina": {
+   "activo": [
+    "estatina"
+   ],
+   "inicio": [
+    "fecha_inicio_estatina"
+   ]
+  },
+  "antihta": {
+   "activo": [
+    "antihta",
+    "tratamiento_antihipertensivo",
+    "antihipertensivo"
+   ],
+   "inicio": []
+  },
+  "insulina_su": {
+   "activo": [
+    "insulina_su"
+   ],
+   "inicio": []
+  },
+  "arm": {
+   "activo": [
+    "arm",
+    "antialdosteronico"
+   ],
+   "inicio": []
+  }
+ },
+ "intolerancias": {
+  "estatina": [
+   "intolerancia_estatina"
+  ],
+  "isglt2": [
+   "intolerancia_isglt2"
+  ],
+  "srra": [
+   "intolerancia_ieca_ara2"
+  ]
+ },
+ "seguimiento": {
+  "fecha": [
+   "fecha",
+   "date"
+  ],
+  "marcador": [
+   "marcador",
+   "parametro",
+   "variable",
+   "prueba"
+  ],
+  "valor": [
+   "valor",
+   "value",
+   "resultado"
+  ]
+ },
+ "valores": {
+  "si": [
+   "1",
+   "si",
+   "s",
+   "true",
+   "yes",
+   "y",
+   "verdadero",
+   "x"
+  ],
+  "no": [
+   "0",
+   "no",
+   "n",
+   "false",
+   "falso"
+  ],
+  "hombre": [
+   "h",
+   "hombre",
+   "m_masculino",
+   "male",
+   "varon",
+   "masculino",
+   "v"
+  ],
+  "mujer": [
+   "m",
+   "mujer",
+   "female",
+   "f",
+   "femenino",
+   "d",
+   "dona"
+  ],
+  "fumador_actual": [
+   "activo",
+   "actual",
+   "fumador",
+   "current",
+   "si",
+   "1"
+  ],
+  "exfumador": [
+   "exfumador",
+   "ex",
+   "former",
+   "ex_fumador"
+  ],
+  "nunca": [
+   "nunca",
+   "never",
+   "no",
+   "0",
+   "no_fumador"
+  ]
+ }
+}

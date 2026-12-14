@@ -1,0 +1,415 @@
+{
+ "fecha": "2026-11-14",
+ "cupo": {
+  "ruta": "data/pacientes.csv",
+  "n": 1505
+ },
+ "ejemplos": [
+  {
+   "caso": "SCORE2 · hombre · región de riesgo baja",
+   "esperado": 5.9,
+   "obtenido": 5.9,
+   "ok": true
+  },
+  {
+   "caso": "SCORE2 · hombre · región de riesgo muy alta",
+   "esperado": 14.0,
+   "obtenido": 14.0,
+   "ok": true
+  },
+  {
+   "caso": "SCORE2 · mujer · región de riesgo baja",
+   "esperado": 4.2,
+   "obtenido": 4.2,
+   "ok": true
+  },
+  {
+   "caso": "SCORE2 · mujer · región de riesgo muy alta",
+   "esperado": 13.7,
+   "obtenido": 13.7,
+   "ok": true
+  }
+ ],
+ "coherencia": [
+  {
+   "propiedad": "SCORE2 crece con la edad",
+   "ok": true
+  },
+  {
+   "propiedad": "SCORE2 crece con la PAS",
+   "ok": true
+  },
+  {
+   "propiedad": "SCORE2 crece con el colesterol total",
+   "ok": true
+  },
+  {
+   "propiedad": "SCORE2 baja con el HDL",
+   "ok": true
+  },
+  {
+   "propiedad": "Fumar aumenta SCORE2 en ambos sexos",
+   "ok": true
+  },
+  {
+   "propiedad": "SCORE2-OP crece con la PAS",
+   "ok": true
+  },
+  {
+   "propiedad": "La diabetes aumenta SCORE2-OP",
+   "ok": true
+  },
+  {
+   "propiedad": "SCORE2-Diabetes crece con la HbA1c",
+   "ok": true
+  },
+  {
+   "propiedad": "SCORE2-Diabetes crece al bajar el FGe",
+   "ok": true
+  },
+  {
+   "propiedad": "Diagnóstico de diabetes más antiguo, más riesgo",
+   "ok": true
+  },
+  {
+   "propiedad": "Las cuatro regiones ordenan el riesgo",
+   "ok": true
+  },
+  {
+   "propiedad": "CKD-EPI baja al subir la creatinina",
+   "ok": true
+  }
+ ],
+ "propiedades": [
+  {
+   "propiedad": "Mismos datos, misma salida",
+   "casos": 300,
+   "fallos": 0,
+   "ejemplos": [],
+   "ok": true
+  },
+  {
+   "propiedad": "Toda prioridad lleva una actuación autorizable",
+   "casos": 1456,
+   "fallos": 0,
+   "ejemplos": [],
+   "ok": true
+  },
+  {
+   "propiedad": "Núcleo completo y vigente ⇒ grado confirmado, haya o no complementarios",
+   "casos": 273,
+   "fallos": 0,
+   "ejemplos": [],
+   "ok": true
+  },
+  {
+   "propiedad": "Un complementario ausente no genera actuaciones (ni petición obligatoria ni cambio en el núcleo)",
+   "casos": 1505,
+   "fallos": 0,
+   "ejemplos": [],
+   "ok": true
+  },
+  {
+   "propiedad": "Núcleo ausente ⇒ se pide, y nunca se confirma un grado más bajo",
+   "casos": 6821,
+   "fallos": 0,
+   "ejemplos": [],
+   "ok": true
+  },
+  {
+   "propiedad": "Empeorar un valor nunca baja el grado",
+   "casos": 5809,
+   "fallos": 0,
+   "ejemplos": [],
+   "ok": true
+  },
+  {
+   "propiedad": "Bucle cerrado: con el dato registrado, la petición desaparece sola",
+   "casos": 1156,
+   "fallos": 0,
+   "ejemplos": [],
+   "ok": true
+  },
+  {
+   "propiedad": "Ninguna prueba se pide dos veces ni se repite si ya está solicitada",
+   "casos": 1150,
+   "fallos": 0,
+   "ejemplos": [],
+   "ok": true
+  }
+ ],
+ "sensibilidad": [
+  {
+   "cambio": "Valores actuales",
+   "cambia_prioridad": 0,
+   "cambia_grado": 0,
+   "cambia_confianza": 0,
+   "p3_o_mas": 0.21528239202657806
+  },
+  {
+   "cambio": "Vigencia de 12 a 24 meses",
+   "cambia_prioridad": 0.08837209302325581,
+   "cambia_grado": 0.0,
+   "cambia_confianza": 0.09767441860465116,
+   "p3_o_mas": 0.2691029900332226
+  },
+  {
+   "cambio": "Región SCORE2 moderada en vez de baja",
+   "cambia_prioridad": 0.021926910299003323,
+   "cambia_grado": 0.12225913621262459,
+   "cambia_confianza": 0.0,
+   "p3_o_mas": 0.23189368770764118
+  },
+  {
+   "cambio": "Cambio de FGe relevante: 25 % en vez de 20 %",
+   "cambia_prioridad": 0.00132890365448505,
+   "cambia_grado": 0.0,
+   "cambia_confianza": 0.0,
+   "p3_o_mas": 0.21395348837209302
+  },
+  {
+   "cambio": "Pendiente rápida: −4 en vez de −5 al año",
+   "cambia_prioridad": 0.0019933554817275745,
+   "cambia_grado": 0.0,
+   "cambia_confianza": 0.0,
+   "p3_o_mas": 0.21727574750830564
+  },
+  {
+   "cambio": "Ecuación CKD-EPI 2021 en el control de calidad",
+   "cambia_prioridad": 0.0,
+   "cambia_grado": 0.0,
+   "cambia_confianza": 0.0,
+   "p3_o_mas": 0.21528239202657806
+  }
+ ],
+ "carga": {
+  "n": 1505,
+  "prioridad": {
+   "0": 49,
+   "1": 241,
+   "2": 891,
+   "3": 288,
+   "4": 36
+  },
+  "grado": {
+   "Fuera de población diana": 173,
+   "G1 bajo": 18,
+   "G2 moderado": 472,
+   "G3 alto": 304,
+   "G4 muy alto": 365,
+   "No clasificable": 173
+  },
+  "confianza": {
+   "C": 522,
+   "N": 346,
+   "P": 637
+  },
+  "nucleo_completo": 0.23189368770764118,
+  "brechas": {
+   "ct": 774,
+   "hdl": 774,
+   "ldl": 774,
+   "tg": 774,
+   "pas": 772,
+   "uacr": 762,
+   "imc": 513,
+   "hba1c": 453,
+   "fge": 427
+  },
+  "items": {
+   "CONSULTA_ENF": 1371,
+   "PETICION": 1150,
+   "REVISION_MED": 601,
+   "FICHA": 46,
+   "VERIFICAR": 4
+  },
+  "reglas_por_paciente": 3.1861263736263736,
+  "items_por_paciente": 2.1785714285714284,
+  "reglas": {
+   "D1": 1056,
+   "E3": 935,
+   "K1": 291,
+   "T0": 254,
+   "E1": 245,
+   "C4": 235,
+   "M1": 230,
+   "K4": 174,
+   "E2": 164,
+   "T4": 160,
+   "K3": 146,
+   "K1a": 100,
+   "C1": 97,
+   "X-NT": 79,
+   "C2": 74,
+   "V-PA": 73,
+   "V-HbA1c": 44,
+   "H1": 41,
+   "K2": 40,
+   "R4": 36,
+   "C3": 32,
+   "S1": 32,
+   "Q5a": 26,
+   "Q5b": 23,
+   "K6": 17,
+   "T1": 6,
+   "S2": 6,
+   "R1": 5,
+   "R5": 5,
+   "T3": 4,
+   "Q3": 4,
+   "S3c": 3,
+   "R2": 2
+  },
+  "rol": {
+   "MED": 538,
+   "ENF": 677
+  }
+ },
+ "informe_carga": "Pacientes cargados: 1505\nColumnas reconocidas (38): actividad_min_semana→entrevista.actividad_min_semana, anios_sin_fumar→entrevista.anios_sin_fumar, antihta→medicación antihta, arm→medicación arm, convive_fumador→entrevista.convive_fumador, dx_dm→dm2, dx_ecv→ecva, dx_erc→erc_dx, dx_hta→hta, edad→edad, edad_dx_dm→edad_dx_dm, estatina→medicación estatina, fecha_ecg→fecha_ecg, fecha_entrevista→entrevista.fecha, fecha_inicio_estatina→inicio estatina, fecha_inicio_ieca_ara2→inicio srra, fecha_inicio_isglt2→inicio isglt2, hipoglucemias→entrevista.hipoglucemias, ieca_ara2→medicación srra, insulina_su→medicación insulina_su, intolerancia_estatina→intolerancia estatina, intolerancia_ieca_ara2→intolerancia srra, intolerancia_isglt2→intolerancia isglt2, isglt2→medicación isglt2, medas14→entrevista.medas14, microangiopatia_territorios→microangiopatia_territorios, morisky_no_adherente→entrevista.no_adherente, paciente_id→id, sexo→sexo, sintoma_disnea→síntoma disnea, sintoma_dolor_toracico→síntoma dolor_toracico, sintoma_edemas→síntoma edemas, sintoma_palpitaciones→síntoma palpitaciones, sintoma_sincope→síntoma sincope, sueno_horas→entrevista.sueno_horas, tabaco→tabaquismo, ultima_visita→fecha de visita, vapeo→entrevista.vapeo\nColumnas ignoradas (10): actividad_fisica, alcohol, ant_familiares_ecv_precoz, dieta, dm_anios, dx_dislipemia, dx_ic, ecg_alterado, fumador, nombre\nBloques que la fuente no trae (sus reglas quedan como «no evaluables»): ninguno\nValores descartados por no tener fecha: 0\nValores ilegibles: 0\nSeguimiento: 40414 filas en formato largo.",
+ "kdigo": {
+  "n": 25800,
+  "acuerdo_g": 1.0,
+  "acuerdo_a": 1.0,
+  "acuerdo_riesgo": 1.0,
+  "kappa_riesgo": 1.0,
+  "discrepancias": 0,
+  "ejemplos": [],
+  "categorias_g_en_datos": [
+   "G1",
+   "G2",
+   "G3a",
+   "G3b",
+   "G4",
+   "G5"
+  ]
+ },
+ "mace": {
+  "n": 7000,
+  "prevalencia": 0.4247142857142857,
+  "por_grado": {
+   "G1 bajo": {
+    "n": 159,
+    "alto": 0.3522012578616352
+   },
+   "G2 moderado": {
+    "n": 496,
+    "alto": 0.23790322580645162
+   },
+   "G3 alto": {
+    "n": 1377,
+    "alto": 0.3137254901960784
+   },
+   "G4 muy alto": {
+    "n": 3338,
+    "alto": 0.5617136009586579
+   },
+   "No clasificable": {
+    "n": 1630,
+    "alto": 0.301840490797546
+   }
+  },
+  "auc_grado": 0.6270660829852744,
+  "auc_edad": 0.5776414098878985,
+  "confianza": {
+   "P": 777,
+   "N": 1630,
+   "C": 4593
+  }
+ },
+ "ehr": {
+  "n": 1750,
+  "corte_mes": 12,
+  "con_senal": {
+   "n": 961,
+   "cambio_medio": -1.0495941727367324,
+   "progresa": 0.2060353798126951
+  },
+  "sin_senal": {
+   "n": 789,
+   "cambio_medio": -2.3076806083650188,
+   "progresa": 0.11153358681875793
+  },
+  "por_regla": {
+   "R1": {
+    "n": 23,
+    "cambio_medio": 1.084782608695652,
+    "progresa": 0.9565217391304348
+   },
+   "R2": {
+    "n": 391,
+    "cambio_medio": -1.6976726342711,
+    "progresa": 0.16879795396419436
+   },
+   "R4": {
+    "n": 607,
+    "cambio_medio": -0.5049258649093904,
+    "progresa": 0.2602965403624382
+   },
+   "R5": {
+    "n": 115,
+    "cambio_medio": -1.33695652173913,
+    "progresa": 0.02608695652173913
+   }
+  },
+  "prioridad": {
+   "0": 22,
+   "1": 88,
+   "2": 761,
+   "3": 873,
+   "4": 6
+  },
+  "auc_prioridad": 0.6172355649814666,
+  "reglas": {
+   "Q4": 1206,
+   "Q3": 903,
+   "K1": 722,
+   "R4": 607,
+   "K4": 401,
+   "R2": 391,
+   "E1": 348,
+   "M2": 228,
+   "C1": 190,
+   "K5": 175,
+   "C2": 154,
+   "R5": 115,
+   "D1": 64,
+   "C3": 38,
+   "R1": 23,
+   "R3": 15,
+   "Q2": 9,
+   "Q5b": 9,
+   "S2": 6
+  },
+  "no_evaluables": [
+   "C5",
+   "E0",
+   "E2",
+   "E3",
+   "H1",
+   "K1a",
+   "K2",
+   "K3",
+   "K6",
+   "M1",
+   "S1",
+   "S3a",
+   "S3b",
+   "S3c",
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ]
+ },
+ "calidad_ehr": {
+  "pacientes": 1750,
+  "hallazgos": {
+   "Q3": 1438,
+   "Q4": 1180,
+   "Q2": 12
+  },
+  "pacientes_con_hallazgo": 1532,
+  "fge_incoherente_pct": 0.6912857142857143,
+  "visitas": 7000
+ }
+}

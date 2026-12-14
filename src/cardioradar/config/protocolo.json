@@ -1,0 +1,1066 @@
+{
+ "version": "0.3",
+ "principios": [
+  {
+   "nombre": "El sistema prepara; un profesional sanitario autoriza",
+   "texto": "Ninguna petición, cita, interconsulta o cambio en la historia sale sin que alguien pulse el botón. El motor nunca prescribe: ante una oportunidad terapéutica deja la ficha preparada y decide el profesional de medicina."
+  },
+  {
+   "nombre": "Un paciente, un paquete",
+   "texto": "Todas las reglas activas de un paciente se funden en, como mucho, una actuación de cada tipo: una sola petición con todas las pruebas, una sola cita de enfermería con todas las tareas, una sola revisión médica."
+  },
+  {
+   "nombre": "No se duplica",
+   "texto": "Una prueba ya solicitada no se vuelve a pedir: aparece como «en curso». Una prueba que tiene fecha mínima (por ejemplo, repetir a los 90 días) se pide con esa fecha."
+  },
+  {
+   "nombre": "Bucle cerrado sin estado",
+   "texto": "El motor vuelve a evaluar a todo el cupo cada noche. Cuando llega el resultado, la regla que lo pidió deja de cumplirse y la propuesta desaparece sola, o da paso a la siguiente."
+  },
+  {
+   "nombre": "El descarte se respeta",
+   "texto": "Si el profesional sanitario descarta una propuesta, la regla calla 90 días. Las reglas basadas en una medida vuelven antes si llega una medida nueva; las basadas en el estado del paciente (tratamiento, historia, hábitos) esperan los 90 días. Una intolerancia registrada calla la regla para siempre."
+  },
+  {
+   "nombre": "Sin dato vigente no hay propuesta de tratamiento",
+   "texto": "Las oportunidades terapéuticas solo se proponen con datos de menos de 12 meses. Con datos antiguos, lo que se prepara es la analítica para actualizarlos."
+  },
+  {
+   "nombre": "Un marcador complementario ausente no genera actuaciones",
+   "texto": "Los marcadores 13-23 nunca generan una petición obligatoria. Solo se sugieren como opcionales dentro de una petición que ya iba a hacerse."
+  }
+ ],
+ "escala": {
+  "4": "Seguridad: actuar en un máximo de 2 días laborables",
+  "3": "Preferente: actuar en un máximo de 14 días",
+  "2": "Programada: actuar en un máximo de 30 días",
+  "1": "Oportunista: en la próxima visita del paciente, sin cita propia",
+  "0": "Sin acción"
+ },
+ "tipos_actuacion": {
+  "PETICION": {
+   "nombre": "Petición de analítica",
+   "boton": "Autorizar petición",
+   "autoriza": "Medicina (enfermería la revisa y cita la extracción)",
+   "despues": "Administración cita la extracción. Al llegar el resultado, el motor lo lee esa noche."
+  },
+  "CONSULTA_ENF": {
+   "nombre": "Consulta de enfermería",
+   "boton": "Autorizar cita",
+   "autoriza": "Enfermería",
+   "despues": "Administración cita. Una sola visita agrupa todas las tareas presenciales del paciente."
+  },
+  "REVISION_MED": {
+   "nombre": "Revisión médica",
+   "boton": "Revisado: decidir",
+   "autoriza": "Medicina",
+   "despues": "El profesional de medicina acepta, modifica o descarta con motivo. El sistema nunca prescribe."
+  },
+  "FICHA": {
+   "nombre": "Actualización de la historia",
+   "boton": "Registrar en la historia",
+   "autoriza": "Medicina si es un diagnóstico; enfermería si es un dato",
+   "despues": "El cambio queda registrado con autor y fecha."
+  },
+  "INTERCONSULTA": {
+   "nombre": "Interconsulta",
+   "boton": "Enviar interconsulta",
+   "autoriza": "Medicina",
+   "despues": "Se envía el borrador ya redactado."
+  },
+  "VERIFICAR": {
+   "nombre": "Verificación de dato",
+   "boton": "Dato verificado",
+   "autoriza": "Enfermería",
+   "despues": "El dato corregido vuelve a entrar en el cálculo."
+  }
+ },
+ "reglas": [
+  {
+   "codigo": "S1",
+   "familia": "seguridad",
+   "P": 4,
+   "rol": "MED",
+   "titulo": "Síntoma de alarma declarado en la entrevista: {detalle}",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Valoración clínica preferente. Nota preparada con el síntoma, la fecha de la entrevista y los últimos valores. Si el síntoma es actual, se sigue el circuito de urgencias del centro."
+    }
+   ],
+   "cierre": "El profesional de medicina registra la valoración.",
+   "fuente": "[DISEÑO] seguridad",
+   "url": null,
+   "opcional": false
+  },
+  {
+   "codigo": "S2",
+   "familia": "seguridad",
+   "P": "dinámica",
+   "rol": "MED",
+   "titulo": "PA {detalle} (>=180/110)",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Valoración preferente de PA muy elevada."
+    },
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [
+      "toma_pa"
+     ],
+     "texto": "Repetir la toma de PA antes de la valoración."
+    }
+   ],
+   "cierre": "Nueva PA registrada y valoración médica.",
+   "fuente": "[GUÍA] ESC 2024",
+   "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
+   "opcional": false
+  },
+  {
+   "codigo": "S3a",
+   "familia": "seguridad",
+   "P": "dinámica",
+   "rol": "MED",
+   "titulo": "Potasio {detalle} mmol/L con IECA/ARA-II o antialdosterónico",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Revisar el tratamiento que retiene potasio."
+    },
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "potasio",
+      "funcion_renal"
+     ],
+     "nota": "Repetir para confirmar"
+    }
+   ],
+   "cierre": "Potasio de control posterior.",
+   "fuente": "[GUÍA] ESC IC 2021",
+   "url": "https://academic.oup.com/eurheartj/article/42/36/3599/6358045",
+   "opcional": false
+  },
+  {
+   "codigo": "S3b",
+   "familia": "seguridad",
+   "P": 4,
+   "rol": "MED",
+   "titulo": "FGe {detalle} tras iniciar IECA/ARA-II",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Descenso mayor del 30 % tras el inicio: revisar dosis, volemia y fármacos concomitantes."
+    },
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "funcion_renal",
+      "potasio"
+     ],
+     "nota": "Repetir para confirmar"
+    }
+   ],
+   "cierre": "FGe de control posterior.",
+   "fuente": "[GUÍA] KDIGO 2024 PP 2.1.4",
+   "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+   "opcional": false
+  },
+  {
+   "codigo": "S3c",
+   "familia": "seguridad",
+   "P": 4,
+   "rol": "MED",
+   "titulo": "Hipoglucemias declaradas con insulina o sulfonilurea",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Revisar pauta hipoglucemiante y objetivo individual de HbA1c."
+    }
+   ],
+   "cierre": "El profesional de medicina registra la revisión.",
+   "fuente": "[GUÍA] ADA Standards",
+   "url": "https://professional.diabetes.org/standards-of-care",
+   "opcional": false
+  },
+  {
+   "codigo": "R1",
+   "familia": "cambio reciente",
+   "P": "dinámica",
+   "rol": "MED",
+   "titulo": "FGe {detalle}",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Descenso mayor que la variabilidad esperada: buscar causa (fármacos, AINE, deshidratación, obstrucción)."
+    },
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "funcion_renal",
+      "uacr",
+      "potasio"
+     ],
+     "nota": "Confirmar el descenso"
+    }
+   ],
+   "cierre": "Nuevo FGe que confirme o descarte el descenso.",
+   "fuente": "[GUÍA] KDIGO 2024 PP 2.1.3 · P4 si ocurre en <90 días [DISEÑO]",
+   "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+   "opcional": false
+  },
+  {
+   "codigo": "R2",
+   "familia": "cambio reciente",
+   "P": 3,
+   "rol": "MED",
+   "titulo": "UACR duplicada: {detalle}",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Albuminuria en aumento: revisar control de PA, glucemia y tratamiento nefroprotector."
+    },
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "uacr"
+     ],
+     "nota": "Confirmar en una segunda muestra"
+    }
+   ],
+   "cierre": "Nueva UACR.",
+   "fuente": "[GUÍA] KDIGO 2024",
+   "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+   "opcional": false
+  },
+  {
+   "codigo": "R3",
+   "familia": "cambio reciente",
+   "P": 3,
+   "rol": "MED",
+   "titulo": "FGe {detalle}: por debajo de 30 por primera vez",
+   "acciones": [
+    {
+     "tipo": "INTERCONSULTA",
+     "texto": "Borrador de interconsulta a Nefrología con la serie de FGe, UACR, PA y tratamiento."
+    },
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "funcion_renal",
+      "uacr",
+      "potasio"
+     ],
+     "nota": null
+    }
+   ],
+   "cierre": "Interconsulta enviada o descartada con motivo.",
+   "fuente": "[GUÍA] KDIGO 2024: criterios de derivación",
+   "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+   "opcional": false
+  },
+  {
+   "codigo": "R4",
+   "familia": "trayectoria",
+   "P": 3,
+   "rol": "MED",
+   "titulo": "Descenso sostenido del FGe: {detalle}",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Progresión rápida (más de 5 ml/min/1,73 m² al año) sin ningún valor crítico aislado: revisar nefroprotección."
+    }
+   ],
+   "cierre": "El profesional de medicina registra la revisión; la regla calla hasta un dato nuevo.",
+   "fuente": "[GUÍA] KDIGO 2012 (>5/año) · criterios de robustez [DISEÑO]",
+   "url": "https://kdigo.org/wp-content/uploads/2017/02/KDIGO_2012_CKD_GL.pdf",
+   "opcional": false
+  },
+  {
+   "codigo": "R5",
+   "familia": "trayectoria",
+   "P": 2,
+   "rol": "ENF",
+   "titulo": "La tendencia del FGe cruzaría 60 en menos de 24 meses ({detalle})",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "funcion_renal",
+      "uacr"
+     ],
+     "nota": "Adelantar el control a 6 meses"
+    }
+   ],
+   "cierre": "Nuevo FGe.",
+   "fuente": "[DISEÑO] proyección lineal",
+   "url": null,
+   "opcional": false
+  },
+  {
+   "codigo": "T1",
+   "familia": "oportunidad terapéutica",
+   "P": 3,
+   "rol": "MED",
+   "titulo": "Diabetes tipo 2 con ERC y sin iSGLT2",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Valorar iniciar iSGLT2. Ficha preparada: FGe {fge}, UACR {uacr}, sin intolerancia registrada."
+    }
+   ],
+   "cierre": "Fármaco iniciado o descarte con motivo.",
+   "fuente": "[GUÍA] KDIGO 2024 rec. 3.7.1",
+   "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+   "opcional": false
+  },
+  {
+   "codigo": "T2",
+   "familia": "oportunidad terapéutica",
+   "P": 3,
+   "rol": "MED",
+   "titulo": "ERC con UACR >=200 mg/g y sin iSGLT2",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Valorar iniciar iSGLT2. Ficha preparada: FGe {fge}, UACR {uacr}."
+    }
+   ],
+   "cierre": "Fármaco iniciado o descarte con motivo.",
+   "fuente": "[GUÍA] KDIGO 2024 rec. 3.7.1",
+   "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+   "opcional": false
+  },
+  {
+   "codigo": "T3",
+   "familia": "oportunidad terapéutica",
+   "P": 3,
+   "rol": "MED",
+   "titulo": "Albuminuria sin IECA/ARA-II",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Valorar iniciar IECA o ARA-II. Si se acepta, el sistema deja preparada la petición de creatinina y potasio a las 2-4 semanas."
+    }
+   ],
+   "cierre": "Fármaco iniciado o descarte con motivo.",
+   "fuente": "[GUÍA] KDIGO 2024 cap. 3",
+   "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+   "opcional": false
+  },
+  {
+   "codigo": "T4",
+   "familia": "oportunidad terapéutica",
+   "P": 3,
+   "rol": "MED",
+   "titulo": "Riesgo {grado} confirmado, {indicador} y sin estatina",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Valorar iniciar estatina. Si se acepta, el sistema deja preparado el perfil lipídico a las 8 semanas."
+    }
+   ],
+   "cierre": "Fármaco iniciado o descarte con motivo.",
+   "fuente": "[GUÍA] ESC/EAS 2019",
+   "url": "https://academic.oup.com/eurheartj/article/41/1/111/5556353",
+   "opcional": false
+  },
+  {
+   "codigo": "H1",
+   "familia": "oportunidad terapéutica",
+   "P": 3,
+   "rol": "MED",
+   "titulo": "Riesgo {grado} confirmado con PAS {detalle} en tratamiento",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "PA no controlada en paciente de riesgo alto: revisar adherencia e intensificar."
+    },
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [
+      "ampa"
+     ],
+     "texto": "AMPA para confirmar fuera de consulta."
+    }
+   ],
+   "cierre": "PA en objetivo o cambio de tratamiento registrado.",
+   "fuente": "[GUÍA] ESC 2024",
+   "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
+   "opcional": false
+  },
+  {
+   "codigo": "T0",
+   "familia": "dato desactualizado",
+   "P": 2,
+   "rol": "ENF",
+   "titulo": "Posible indicación de tratamiento ({detalle}) con datos de más de 12 meses",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [],
+     "nota": "Actualizar antes de decidir tratamiento",
+     "dinamica": true
+    },
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [],
+     "texto": "Completar en consulta de enfermería.",
+     "dinamica": true
+    }
+   ],
+   "cierre": "Analítica nueva: el motor recalcula el grado y, si se confirma, propone la revisión a medicina.",
+   "fuente": "[DISEÑO] no tratar con datos antiguos",
+   "url": null,
+   "opcional": false
+  },
+  {
+   "codigo": "X-NT",
+   "familia": "complementario presente",
+   "P": 3,
+   "rol": "MED",
+   "titulo": "NT-proBNP {detalle} pg/mL (>=125)",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Valorar sospecha de insuficiencia cardiaca (ecocardiograma según criterio clínico)."
+    }
+   ],
+   "cierre": "El profesional de medicina registra la valoración.",
+   "fuente": "[GUÍA] ESC IC 2021",
+   "url": "https://academic.oup.com/eurheartj/article/42/36/3599/6358045",
+   "opcional": false
+  },
+  {
+   "codigo": "C1",
+   "familia": "confirmación",
+   "P": 2,
+   "rol": "ENF",
+   "titulo": "PA {detalle} sin diagnóstico de hipertensión",
+   "acciones": [
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [
+      "ampa"
+     ],
+     "texto": "Confirmar fuera de consulta: entregar AMPA e instrucciones; cita de lectura de resultados."
+    }
+   ],
+   "cierre": "Media de AMPA registrada (>=135/85 confirma).",
+   "fuente": "[GUÍA] ESC 2024",
+   "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
+   "opcional": false
+  },
+  {
+   "codigo": "C2",
+   "familia": "confirmación",
+   "P": 2,
+   "rol": "ENF",
+   "titulo": "{detalle}: primera determinación alterada",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [],
+     "nota": "Repetir a partir de {no_antes} (3 meses después de la primera)",
+     "dinamica": true
+    }
+   ],
+   "cierre": "Segunda determinación separada al menos 90 días.",
+   "fuente": "[GUÍA] KDIGO 2024: cronicidad",
+   "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+   "opcional": false
+  },
+  {
+   "codigo": "C3",
+   "familia": "confirmación",
+   "P": 2,
+   "rol": "ENF",
+   "titulo": "HbA1c {detalle} % sin diagnóstico de diabetes",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "hba1c"
+     ],
+     "nota": "Segunda determinación para confirmar"
+    }
+   ],
+   "cierre": "Segunda HbA1c: si es >=6,5 %, el motor propone registrar el diagnóstico.",
+   "fuente": "[GUÍA] ADA Standards: dos resultados",
+   "url": "https://professional.diabetes.org/standards-of-care",
+   "opcional": false
+  },
+  {
+   "codigo": "C4",
+   "familia": "confirmación",
+   "P": 2,
+   "rol": "ENF",
+   "titulo": "Glucosa en ayunas {detalle} mg/dL sin HbA1c reciente",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "hba1c"
+     ],
+     "nota": null
+    }
+   ],
+   "cierre": "HbA1c registrada.",
+   "fuente": "[GUÍA] ADA Standards",
+   "url": "https://professional.diabetes.org/standards-of-care",
+   "opcional": false
+  },
+  {
+   "codigo": "C5",
+   "familia": "parámetro irregular",
+   "P": 2,
+   "rol": "ENF",
+   "titulo": "Valor discordante con la trayectoria del paciente: {detalle}",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [],
+     "nota": "Repetir antes de actuar",
+     "dinamica": true
+    },
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [],
+     "texto": "Repetir la medida en condiciones estandarizadas y revisar adherencia y cambios recientes.",
+     "dinamica": true
+    }
+   ],
+   "cierre": "Segunda medida: si se confirma, entra la regla clínica correspondiente; si no, el valor queda como aislado.",
+   "fuente": "[DISEÑO] comparación con la mediana propia (config/parametros.json: discordancia)",
+   "url": null,
+   "opcional": false
+  },
+  {
+   "codigo": "K1",
+   "familia": "fuera de objetivo",
+   "P": 2,
+   "rol": "MED",
+   "titulo": "Fuera de objetivo: {detalle}",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Revisar e intensificar según objetivo individual."
+    }
+   ],
+   "cierre": "Valor en objetivo o cambio de tratamiento registrado.",
+   "fuente": "[GUÍA] ESC 2024 · ADA · ESC/EAS",
+   "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
+   "opcional": false
+  },
+  {
+   "codigo": "K1a",
+   "familia": "fuera de objetivo",
+   "P": 2,
+   "rol": "ENF",
+   "titulo": "Fuera de objetivo con baja adherencia declarada: {detalle}",
+   "acciones": [
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [],
+     "texto": "Revisar adherencia y barreras antes de intensificar el tratamiento."
+    }
+   ],
+   "cierre": "Adherencia reevaluada.",
+   "fuente": "[DISEÑO] adherencia antes de intensificar",
+   "url": null,
+   "opcional": false
+  },
+  {
+   "codigo": "K2",
+   "familia": "cambio de medicación",
+   "P": 2,
+   "rol": "ENF",
+   "titulo": "{detalle} sin control analítico posterior",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "funcion_renal",
+      "potasio"
+     ],
+     "nota": null
+    },
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [
+      "toma_pa"
+     ],
+     "texto": ""
+    }
+   ],
+   "cierre": "Creatinina y potasio posteriores al inicio.",
+   "fuente": "[GUÍA] KDIGO 2024 (2-4 semanas)",
+   "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+   "opcional": false
+  },
+  {
+   "codigo": "K6",
+   "familia": "cambio de medicación",
+   "P": 2,
+   "rol": "ENF",
+   "titulo": "Estatina iniciada hace {detalle} días sin perfil lipídico posterior",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "perfil_lipidico"
+     ],
+     "nota": null
+    }
+   ],
+   "cierre": "Perfil lipídico posterior al inicio.",
+   "fuente": "[GUÍA] ESC/EAS 2019 (8 ± 4 semanas)",
+   "url": "https://academic.oup.com/eurheartj/article/41/1/111/5556353",
+   "opcional": false
+  },
+  {
+   "codigo": "K3",
+   "familia": "seguimiento",
+   "P": 1,
+   "rol": "MED",
+   "titulo": "PAS tratada {detalle} (130-139)",
+   "acciones": [
+    {
+     "tipo": "REVISION_MED",
+     "texto": "Optimizar hacia 120-129 si se tolera."
+    }
+   ],
+   "cierre": "PA en objetivo.",
+   "fuente": "[GUÍA] ESC 2024",
+   "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
+   "opcional": false
+  },
+  {
+   "codigo": "K4",
+   "familia": "seguimiento",
+   "P": 1,
+   "rol": "ENF",
+   "titulo": "Prediabetes (HbA1c {detalle} %)",
+   "acciones": [
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [],
+     "texto": "Consejo de estilo de vida y control anual de HbA1c."
+    }
+   ],
+   "cierre": "HbA1c anual.",
+   "fuente": "[GUÍA] ADA Standards",
+   "url": "https://professional.diabetes.org/standards-of-care",
+   "opcional": false
+  },
+  {
+   "codigo": "K5",
+   "familia": "trayectoria",
+   "P": 1,
+   "rol": "ENF",
+   "titulo": "HbA1c en ascenso: {detalle}",
+   "acciones": [
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [],
+     "texto": "Consejo de estilo de vida; adelantar el control de HbA1c a 6 meses."
+    }
+   ],
+   "cierre": "Nueva HbA1c.",
+   "fuente": "[DISEÑO]",
+   "url": null,
+   "opcional": false
+  },
+  {
+   "codigo": "E0",
+   "familia": "estilo de vida",
+   "P": 1,
+   "rol": "ENF",
+   "titulo": "Entrevista de hábitos pendiente",
+   "acciones": [
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [
+      "entrevista"
+     ],
+     "texto": "El formulario llega precargado con lo que ya consta en la historia."
+    }
+   ],
+   "cierre": "Entrevista registrada.",
+   "fuente": "[MODELO] LE8",
+   "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001078",
+   "opcional": false
+  },
+  {
+   "codigo": "E1",
+   "familia": "estilo de vida",
+   "P": "dinámica",
+   "rol": "ENF",
+   "titulo": "Fumador activo",
+   "acciones": [
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [],
+     "texto": "Consejo breve y oferta de deshabituación."
+    }
+   ],
+   "cierre": "Intervención registrada.",
+   "fuente": "[GUÍA] ESC 2021",
+   "url": "https://academic.oup.com/eurheartj/article/42/34/3227/6358713",
+   "opcional": false
+  },
+  {
+   "codigo": "E2",
+   "familia": "estilo de vida",
+   "P": "dinámica",
+   "rol": "ENF",
+   "titulo": "LE8-conductas {detalle}/100 (bajo)",
+   "acciones": [
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [],
+     "texto": "Intervención estructurada de estilo de vida."
+    }
+   ],
+   "cierre": "Intervención registrada.",
+   "fuente": "[MODELO] LE8",
+   "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001078",
+   "opcional": false
+  },
+  {
+   "codigo": "E3",
+   "familia": "estilo de vida",
+   "P": 1,
+   "rol": "ENF",
+   "titulo": "LE8-conductas {detalle}/100 (moderado)",
+   "acciones": [
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [],
+     "texto": "Consejo breve de estilo de vida."
+    }
+   ],
+   "cierre": "Consejo registrado.",
+   "fuente": "[MODELO] LE8",
+   "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001078",
+   "opcional": false
+  },
+  {
+   "codigo": "D1",
+   "familia": "núcleo ausente o caducado",
+   "P": "dinámica",
+   "rol": "ENF",
+   "titulo": "Núcleo por completar: {detalle}",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [],
+     "nota": null,
+     "dinamica": true
+    },
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [],
+     "texto": "Completar en consulta de enfermería.",
+     "dinamica": true
+    }
+   ],
+   "cierre": "Dato registrado: el motor recalcula esa misma noche.",
+   "fuente": "[GUÍA] ESC 2021 ap. 3.2: captación activa con diagnóstico o factor de riesgo; oportunista en el resto · núcleo exigible por perfil [DISEÑO]",
+   "url": "https://academic.oup.com/eurheartj/article/42/34/3227/6358713",
+   "opcional": false
+  },
+  {
+   "codigo": "Q1",
+   "familia": "incoherencia de datos",
+   "P": 2,
+   "rol": "ENF",
+   "titulo": "Valor fuera del rango plausible: {detalle}",
+   "acciones": [
+    {
+     "tipo": "VERIFICAR",
+     "texto": "El valor se excluye del cálculo. Confirmar si es un error de registro y corregir o repetir."
+    }
+   ],
+   "cierre": "Dato corregido o repetido.",
+   "fuente": "[DISEÑO] rangos en config/marcadores.json",
+   "url": null,
+   "opcional": false
+  },
+  {
+   "codigo": "Q2",
+   "familia": "incoherencia de datos",
+   "P": 2,
+   "rol": "ENF",
+   "titulo": "PA incoherente: {detalle}",
+   "acciones": [
+    {
+     "tipo": "VERIFICAR",
+     "texto": "La toma se excluye del cálculo."
+    },
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [
+      "toma_pa"
+     ],
+     "texto": "Repetir la toma de PA."
+    }
+   ],
+   "cierre": "Nueva toma válida.",
+   "fuente": "[DISEÑO]",
+   "url": null,
+   "opcional": false
+  },
+  {
+   "codigo": "Q3",
+   "familia": "incoherencia de datos",
+   "P": 2,
+   "rol": "ENF",
+   "titulo": "Perfil lipídico incoherente: {detalle}",
+   "acciones": [
+    {
+     "tipo": "VERIFICAR",
+     "texto": "El perfil se excluye del cálculo."
+    },
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "perfil_lipidico"
+     ],
+     "nota": "Repetir"
+    }
+   ],
+   "cierre": "Perfil lipídico válido.",
+   "fuente": "[DISEÑO]",
+   "url": null,
+   "opcional": false
+  },
+  {
+   "codigo": "Q4",
+   "familia": "incoherencia de datos",
+   "P": 1,
+   "rol": "ENF",
+   "titulo": "FGe informado y creatinina no coinciden: {detalle}",
+   "acciones": [
+    {
+     "tipo": "VERIFICAR",
+     "texto": "Comprobar la ecuación del laboratorio o el valor registrado. Se mantiene el FGe informado."
+    }
+   ],
+   "cierre": "Dato verificado.",
+   "fuente": "[DISEÑO] tolerancia 20 %",
+   "url": null,
+   "opcional": false
+  },
+  {
+   "codigo": "Q5a",
+   "familia": "historia sin actualizar",
+   "P": 2,
+   "rol": "MED",
+   "titulo": "Cumple criterios de ERC {detalle} y no consta el diagnóstico",
+   "acciones": [
+    {
+     "tipo": "FICHA",
+     "texto": "Añadir a la lista de problemas: enfermedad renal crónica {detalle} (dos determinaciones separadas más de 90 días)."
+    }
+   ],
+   "cierre": "Diagnóstico registrado o descartado con motivo.",
+   "fuente": "[GUÍA] KDIGO 2024: definición de ERC",
+   "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+   "opcional": false
+  },
+  {
+   "codigo": "Q5b",
+   "familia": "historia sin actualizar",
+   "P": 2,
+   "rol": "MED",
+   "titulo": "Dos HbA1c >=6,5 % ({detalle}) y no consta diabetes",
+   "acciones": [
+    {
+     "tipo": "FICHA",
+     "texto": "Añadir a la lista de problemas: diabetes mellitus tipo 2, a confirmar por el profesional de medicina."
+    }
+   ],
+   "cierre": "Diagnóstico registrado o descartado con motivo.",
+   "fuente": "[GUÍA] ADA Standards",
+   "url": "https://professional.diabetes.org/standards-of-care",
+   "opcional": false
+  },
+  {
+   "codigo": "Q6",
+   "familia": "incoherencia de datos",
+   "P": 1,
+   "rol": "ENF",
+   "titulo": "Tabaquismo contradictorio entre la ficha y la entrevista",
+   "acciones": [
+    {
+     "tipo": "FICHA",
+     "texto": "Actualizar el consumo de tabaco con el dato de la entrevista más reciente."
+    }
+   ],
+   "cierre": "Ficha actualizada.",
+   "fuente": "[DISEÑO]",
+   "url": null,
+   "opcional": false
+  },
+  {
+   "codigo": "M1",
+   "familia": "historia sin actualizar",
+   "P": 1,
+   "rol": "ENF",
+   "titulo": "Hipertensión sin ECG registrado",
+   "acciones": [
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [
+      "ecg"
+     ],
+     "texto": ""
+    }
+   ],
+   "cierre": "ECG registrado.",
+   "fuente": "[GUÍA] ESC 2024",
+   "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
+   "opcional": false
+  },
+  {
+   "codigo": "M2",
+   "familia": "historia sin actualizar",
+   "P": 1,
+   "rol": "ENF",
+   "titulo": "Diabetes sin edad al diagnóstico",
+   "acciones": [
+    {
+     "tipo": "FICHA",
+     "texto": "Registrar el año de diagnóstico. Hasta entonces el riesgo SCORE2-Diabetes se muestra como cota mínima."
+    }
+   ],
+   "cierre": "Año de diagnóstico registrado.",
+   "fuente": "[MODELO] SCORE2-Diabetes",
+   "url": "https://academic.oup.com/eurheartj/article/44/39/4043/7238227",
+   "opcional": false
+  },
+  {
+   "codigo": "V-HbA1c",
+   "familia": "seguimiento atrasado",
+   "P": "dinámica",
+   "rol": "ENF",
+   "titulo": "HbA1c sin control desde hace {detalle}",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "hba1c"
+     ],
+     "nota": null
+    }
+   ],
+   "cierre": "Nueva HbA1c.",
+   "fuente": "[GUÍA] ADA (3-6 meses) · matriz [DISEÑO]",
+   "url": "https://professional.diabetes.org/standards-of-care",
+   "opcional": false
+  },
+  {
+   "codigo": "V-RENAL",
+   "familia": "seguimiento atrasado",
+   "P": "dinámica",
+   "rol": "ENF",
+   "titulo": "FGe y UACR sin control desde hace {detalle}",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "funcion_renal",
+      "uacr"
+     ],
+     "nota": null
+    }
+   ],
+   "cierre": "Nuevo par renal.",
+   "fuente": "[GUÍA] KDIGO 2024 fig. 13 · matriz [DISEÑO]",
+   "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+   "opcional": false
+  },
+  {
+   "codigo": "V-PA",
+   "familia": "seguimiento atrasado",
+   "P": "dinámica",
+   "rol": "ENF",
+   "titulo": "PA fuera de objetivo sin control desde hace {detalle}",
+   "acciones": [
+    {
+     "tipo": "CONSULTA_ENF",
+     "pruebas": [
+      "toma_pa"
+     ],
+     "texto": ""
+    }
+   ],
+   "cierre": "Nueva PA.",
+   "fuente": "[GUÍA] ESC 2024 (1-3 meses hasta el control) · matriz [DISEÑO]",
+   "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010",
+   "opcional": false
+  },
+  {
+   "codigo": "X1",
+   "familia": "complementario opcional",
+   "P": 0,
+   "rol": "MED",
+   "titulo": "Lp(a) nunca determinada",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "lpa"
+     ],
+     "nota": null
+    }
+   ],
+   "cierre": "Lp(a) registrada (no se repite).",
+   "fuente": "[GUÍA] EAS 2022: una vez en la vida",
+   "url": "https://eas-society.org/wp-content/uploads/2024/01/ehac361.pdf",
+   "opcional": true
+  },
+  {
+   "codigo": "X2",
+   "familia": "complementario opcional",
+   "P": 0,
+   "rol": "MED",
+   "titulo": "FGe 45-59 sin albuminuria: confirmar con cistatina C",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "cistatina"
+     ],
+     "nota": null
+    }
+   ],
+   "cierre": "FGe creatinina-cistatina registrado.",
+   "fuente": "[GUÍA] KDIGO 2012 rec. 1.4.3.5",
+   "url": "https://kdigo.org/wp-content/uploads/2017/02/KDIGO_2012_CKD_GL.pdf",
+   "opcional": true
+  },
+  {
+   "codigo": "X3",
+   "familia": "complementario opcional",
+   "P": 0,
+   "rol": "MED",
+   "titulo": "Triglicéridos >200: ApoB como indicador de control",
+   "acciones": [
+    {
+     "tipo": "PETICION",
+     "pruebas": [
+      "apob"
+     ],
+     "nota": null
+    }
+   ],
+   "cierre": "ApoB registrada.",
+   "fuente": "[GUÍA] ESC/EAS 2019",
+   "url": "https://academic.oup.com/eurheartj/article/41/1/111/5556353",
+   "opcional": true
+  }
+ ]
+}

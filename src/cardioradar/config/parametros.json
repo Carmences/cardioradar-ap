@@ -1,0 +1,447 @@
+{
+ "version": "0.3",
+ "region_score2": {
+  "valor": "baja",
+  "tipo": "GUÍA",
+  "fuente": "España pertenece al grupo de países de riesgo bajo en SCORE2 y SCORE2-OP (ESC 2021). Parámetro configurable por país.",
+  "url": "https://academic.oup.com/eurheartj/article/42/34/3227/6358713"
+ },
+ "vigencia_dias": {
+  "valor": 365,
+  "tipo": "DISEÑO",
+  "fuente": "Cadencia anual de control en ADA/KDIGO/ESC; se analiza la sensibilidad a 730 días"
+ },
+ "antiguedad_max_dias": {
+  "valor": 1095,
+  "tipo": "DISEÑO",
+  "fuente": "Un dato de más de 3 años no entra en ningún cálculo"
+ },
+ "persistencia_dias": {
+  "valor": 90,
+  "tipo": "GUÍA",
+  "fuente": "KDIGO: cronicidad = alteración durante al menos 3 meses",
+  "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
+ },
+ "poblacion_diana_edad_min": {
+  "valor": 40,
+  "tipo": "MODELO",
+  "fuente": "SCORE2 está validado a partir de 40 años",
+  "url": "https://academic.oup.com/eurheartj/article/43/3/241/6433491"
+ },
+ "nucleo_exigible": {
+  "valor": {
+   "tabaquismo": {
+    "general": "registrado"
+   },
+   "pas": {
+    "general": 365
+   },
+   "imc": {
+    "general": 1095,
+    "dm2": 365,
+    "hta": 365,
+    "erc": 365
+   },
+   "ct": {
+    "general": 365
+   },
+   "hdl": {
+    "general": 365
+   },
+   "ldl": {
+    "general": 365
+   },
+   "tg": {
+    "general": 365
+   },
+   "hba1c": {
+    "general": 1095,
+    "dm2": 365
+   },
+   "fge": {
+    "dm2": 365,
+    "hta": 365,
+    "erc": 365
+   },
+   "uacr": {
+    "dm2": 365,
+    "hta": 365,
+    "erc": 365
+   }
+  },
+  "tipo": "GUÍA+DISEÑO",
+  "fuente": "Días máximos por perfil. Renal anual en diabetes (ADA), HTA (ESC 2024) y ERC (KDIGO). HbA1c de cribado cada 3 años sin diabetes (ADA). Resto: vigencia general [DISEÑO]."
+ },
+ "score2_umbrales": {
+  "valor": {
+   "<50": [
+    2.5,
+    7.5
+   ],
+   "50-69": [
+    5.0,
+    10.0
+   ],
+   ">=70": [
+    7.5,
+    15.0
+   ]
+  },
+  "tipo": "GUÍA",
+  "fuente": "ESC 2021: umbrales de riesgo alto y muy alto por edad",
+  "url": "https://academic.oup.com/eurheartj/article/42/34/3227/6358713"
+ },
+ "score2d_umbrales": {
+  "valor": [
+   5.0,
+   10.0,
+   20.0
+  ],
+  "tipo": "GUÍA",
+  "fuente": "ESC 2023: <5 bajo, 5-<10 moderado, 10-<20 alto, >=20 muy alto",
+  "url": "https://academic.oup.com/eurheartj/article/44/39/4043/7238227"
+ },
+ "lpa_suelo": {
+  "valor": {
+   "mg/dL": 180,
+   "nmol/L": 430
+  },
+  "tipo": "GUÍA",
+  "fuente": "EAS 2022: Lp(a) muy elevada equivale a riesgo alto",
+  "url": "https://eas-society.org/wp-content/uploads/2024/01/ehac361.pdf"
+ },
+ "lpa_modificador": {
+  "valor": {
+   "mg/dL": 50,
+   "nmol/L": 125
+  },
+  "tipo": "GUÍA",
+  "fuente": "EAS 2022",
+  "url": "https://eas-society.org/wp-content/uploads/2024/01/ehac361.pdf"
+ },
+ "factor_aislado": {
+  "valor": {
+   "ct": 310,
+   "ldl": 190,
+   "pas": 180,
+   "pad": 110
+  },
+  "tipo": "GUÍA",
+  "fuente": "ESC 2021: un factor muy elevado clasifica como riesgo alto",
+  "url": "https://academic.oup.com/eurheartj/article/42/34/3227/6358713"
+ },
+ "fge_cambio_pct": {
+  "valor": 20,
+  "tipo": "GUÍA",
+  "fuente": "KDIGO 2024 PP 2.1.3: un cambio de FGe >20 % supera la variabilidad esperada",
+  "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
+ },
+ "fge_cambio_hemodinamico_pct": {
+  "valor": 30,
+  "tipo": "GUÍA",
+  "fuente": "KDIGO 2024 PP 2.1.4: >30 % tras iniciar un fármaco con efecto hemodinámico",
+  "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
+ },
+ "fge_cambio_agudo_dias": {
+  "valor": 90,
+  "tipo": "GUÍA+DISEÑO",
+  "fuente": "KDIGO define enfermedad renal aguda/subaguda como <3 meses; por debajo de 90 días el cambio es P4",
+  "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
+ },
+ "uacr_factor": {
+  "valor": 2,
+  "tipo": "GUÍA",
+  "fuente": "KDIGO 2024: duplicación de la albuminuria",
+  "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
+ },
+ "fge_pendiente_rapida": {
+  "valor": -5.0,
+  "tipo": "GUÍA",
+  "fuente": "KDIGO 2012: progresión rápida = descenso sostenido >5 ml/min/1,73 m2 al año",
+  "url": "https://kdigo.org/wp-content/uploads/2017/02/KDIGO_2012_CKD_GL.pdf"
+ },
+ "pendiente_min_puntos": {
+  "valor": 3,
+  "tipo": "DISEÑO",
+  "fuente": "Mínimo de valores para ajustar una pendiente"
+ },
+ "pendiente_min_dias": {
+  "valor": 365,
+  "tipo": "DISEÑO",
+  "fuente": "Mínimo de tiempo observado para hablar de descenso sostenido"
+ },
+ "horizonte_proyeccion_dias": {
+  "valor": 730,
+  "tipo": "DISEÑO",
+  "fuente": "Proyección lineal a 24 meses"
+ },
+ "hba1c_subida_puntos": {
+  "valor": 0.5,
+  "tipo": "DISEÑO",
+  "fuente": "Ascenso de HbA1c considerado relevante"
+ },
+ "hba1c_subida_ventana_dias": {
+  "valor": 400,
+  "tipo": "DISEÑO",
+  "fuente": "Ventana entre dos HbA1c"
+ },
+ "ldl_objetivo": {
+  "valor": {
+   "1": 116,
+   "2": 100,
+   "3": 70,
+   "4": 55
+  },
+  "tipo": "GUÍA",
+  "fuente": "ESC/EAS 2019",
+  "url": "https://academic.oup.com/eurheartj/article/41/1/111/5556353"
+ },
+ "no_hdl_objetivo": {
+  "valor": {
+   "2": 130,
+   "3": 100,
+   "4": 85
+  },
+  "tipo": "GUÍA",
+  "fuente": "ESC/EAS 2019",
+  "url": "https://academic.oup.com/eurheartj/article/41/1/111/5556353"
+ },
+ "apob_objetivo": {
+  "valor": {
+   "2": 100,
+   "3": 80,
+   "4": 65
+  },
+  "tipo": "GUÍA",
+  "fuente": "ESC/EAS 2019",
+  "url": "https://academic.oup.com/eurheartj/article/41/1/111/5556353"
+ },
+ "tg_cambia_indicador": {
+  "valor": 200,
+  "tipo": "GUÍA",
+  "fuente": "ESC/EAS 2019: con TG altos el LDL infraestima; usar ApoB o no-HDL",
+  "url": "https://academic.oup.com/eurheartj/article/41/1/111/5556353"
+ },
+ "hba1c_objetivo_defecto": {
+  "valor": 7.0,
+  "tipo": "GUÍA",
+  "fuente": "ADA Standards",
+  "url": "https://professional.diabetes.org/standards-of-care"
+ },
+ "hba1c_diagnostico": {
+  "valor": 6.5,
+  "tipo": "GUÍA",
+  "fuente": "ADA Standards: >=6,5 % en dos determinaciones",
+  "url": "https://professional.diabetes.org/standards-of-care"
+ },
+ "hba1c_prediabetes": {
+  "valor": 5.7,
+  "tipo": "GUÍA",
+  "fuente": "ADA Standards",
+  "url": "https://professional.diabetes.org/standards-of-care"
+ },
+ "glucosa_diagnostico": {
+  "valor": 126,
+  "tipo": "GUÍA",
+  "fuente": "ADA Standards",
+  "url": "https://professional.diabetes.org/standards-of-care"
+ },
+ "glucosa_prediabetes": {
+  "valor": 100,
+  "tipo": "GUÍA",
+  "fuente": "ADA Standards",
+  "url": "https://professional.diabetes.org/standards-of-care"
+ },
+ "pa_hta": {
+  "valor": [
+   140,
+   90
+  ],
+  "tipo": "GUÍA",
+  "fuente": "ESC 2024",
+  "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010"
+ },
+ "pa_seguridad": {
+  "valor": [
+   180,
+   110
+  ],
+  "tipo": "GUÍA",
+  "fuente": "ESC 2024",
+  "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010"
+ },
+ "pas_objetivo_tratado": {
+  "valor": [
+   130,
+   140
+  ],
+  "tipo": "GUÍA",
+  "fuente": "ESC 2024: objetivo 120-129 si se tolera; >=140 no controlada",
+  "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010"
+ },
+ "k_revision": {
+  "valor": 5.5,
+  "tipo": "GUÍA",
+  "fuente": "ESC IC 2021",
+  "url": "https://academic.oup.com/eurheartj/article/42/36/3599/6358045"
+ },
+ "ntprobnp_umbral": {
+  "valor": 125,
+  "tipo": "GUÍA",
+  "fuente": "ESC IC 2021: umbral ambulatorio para descartar IC",
+  "url": "https://academic.oup.com/eurheartj/article/42/36/3599/6358045"
+ },
+ "post_inicio_dias": {
+  "valor": 28,
+  "tipo": "GUÍA",
+  "fuente": "KDIGO 2024: creatinina y potasio a las 2-4 semanas de iniciar IECA/ARA-II",
+  "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
+ },
+ "post_estatina_dias": {
+  "valor": 84,
+  "tipo": "GUÍA",
+  "fuente": "ESC/EAS 2019: perfil lipídico a las 8 (±4) semanas de iniciar o ajustar",
+  "url": "https://academic.oup.com/eurheartj/article/41/1/111/5556353"
+ },
+ "fge_min_isglt2": {
+  "valor": 20,
+  "tipo": "GUÍA",
+  "fuente": "KDIGO 2024 rec. 3.7.1",
+  "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
+ },
+ "uacr_isglt2": {
+  "valor": 200,
+  "tipo": "GUÍA",
+  "fuente": "KDIGO 2024 rec. 3.7.1",
+  "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
+ },
+ "fge_discrepancia_pct": {
+  "valor": 20,
+  "tipo": "DISEÑO",
+  "fuente": "Diferencia entre FGe informado y CKD-EPI recalculado que obliga a verificar"
+ },
+ "ecuacion_fge": {
+  "valor": "ckd_epi_2009",
+  "tipo": "DISEÑO",
+  "fuente": "Ecuación usada solo para el control de coherencia; configurable (ckd_epi_2021)"
+ },
+ "matriz_retraso": {
+  "valor": {
+   "cortes": [
+    1.0,
+    1.5,
+    2.0
+   ],
+   "bajo": [
+    0,
+    1,
+    1,
+    2
+   ],
+   "alto": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "tipo": "DISEÑO",
+  "fuente": "Retraso = días desde el último control / intervalo recomendado"
+ },
+ "suelo_prioridad_por_grado": {
+  "valor": {
+   "4": 2
+  },
+  "tipo": "DISEÑO",
+  "fuente": "Con riesgo muy alto (G4), toda actuación pendiente tiene al menos prioridad P2 (30 días) y no queda como oportunista: en riesgo muy alto el control intensivo de los factores es prioritario (ESC 2021). Los grados sin suelo siguen la prioridad de cada regla"
+ },
+ "plazo_dias": {
+  "valor": {
+   "4": 2,
+   "3": 14,
+   "2": 30,
+   "1": 90
+  },
+  "tipo": "DISEÑO",
+  "fuente": "Plazo máximo por prioridad. P1 es oportunista: se resuelve en el próximo contacto y no crea cita propia"
+ },
+ "silencio_descarte_dias": {
+  "valor": 90,
+  "tipo": "DISEÑO",
+  "fuente": "Tras descartar una propuesta con motivo, no se vuelve a proponer durante este periodo, salvo que llegue un dato nuevo"
+ },
+ "capacidad_semana_demo": {
+  "valor": {
+   "MED": 15,
+   "ENF": 25,
+   "ADM": 40
+  },
+  "tipo": "DISEÑO",
+  "fuente": "Valores de demostración; cada centro fija los suyos"
+ },
+ "le8_umbral": {
+  "valor": [
+   50,
+   80
+  ],
+  "tipo": "MODELO",
+  "fuente": "LE8: <50 bajo, 50-79 moderado, >=80 alto",
+  "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001078"
+ },
+ "seguridad_recencia_dias": {
+  "valor": 90,
+  "tipo": "DISEÑO",
+  "fuente": "Un valor de seguridad solo es P4 si tiene menos de 90 días; si es más antiguo y no hay control posterior, pasa a P3"
+ },
+ "discordancia": {
+  "valor": {
+   "pas": {
+    "abs": 30
+   },
+   "hba1c": {
+    "abs": 1.5
+   },
+   "ldl": {
+    "pct": 40
+   }
+  },
+  "tipo": "DISEÑO",
+  "fuente": "Último valor frente a la mediana de los 3 o más valores previos del propio paciente. Solo empeoramientos. Antes de actuar, se repite."
+ },
+ "discordancia_min_previos": {
+  "valor": 3,
+  "tipo": "DISEÑO",
+  "fuente": "Mínimo de valores previos para comparar con la trayectoria propia"
+ },
+ "pa_seguimiento_no_controlada_dias": {
+  "valor": 90,
+  "tipo": "GUÍA",
+  "fuente": "ESC 2024: control cada 1-3 meses hasta alcanzar el objetivo de PA",
+  "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010"
+ },
+ "hba1c_intervalo_dias": {
+  "valor": {
+   "en_objetivo": 180,
+   "fuera_de_objetivo": 90
+  },
+  "tipo": "GUÍA",
+  "fuente": "ADA Standards: HbA1c al menos 2 veces al año en objetivo; trimestral si no",
+  "url": "https://professional.diabetes.org/standards-of-care"
+ },
+ "lipidos_tolerancia_pct": {
+  "valor": 5,
+  "tipo": "DISEÑO",
+  "fuente": "HDL + LDL no puede superar el colesterol total; se tolera un 5 % por redondeo y por LDL medido directamente"
+ },
+ "obesidad_imc": {
+  "valor": 30,
+  "tipo": "GUÍA",
+  "fuente": "Definición de obesidad de la OMS (IMC >=30 kg/m²); factor de riesgo mayor en ESC 2021"
+ },
+ "captacion_activa": {
+  "valor": "con_diagnostico_o_factor_de_riesgo",
+  "tipo": "GUÍA",
+  "fuente": "ESC 2021, apartado 3.2: la evaluación sistemática se dirige a quien tiene algún factor de riesgo mayor; en población general sin factores conocidos no parece coste-efectiva y se recomienda el cribado oportunista. Por eso el núcleo incompleto es P2 (cita) con diagnóstico o factor de riesgo y P1 (próximo contacto) en el resto.",
+  "url": "https://academic.oup.com/eurheartj/article/42/34/3227/6358713"
+ }
+}
