@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+build/
+dist/
+# Conjuntos públicos de terceros: se descargan con scripts/descargar_datos.sh, no se redistribuyen
+data/raw/
+# Datos reales o del equipo: nunca al repositorio
+data/privado/
+.streamlit/secrets.toml
